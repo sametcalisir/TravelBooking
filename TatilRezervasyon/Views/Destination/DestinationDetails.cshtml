@@ -1,0 +1,87 @@
+﻿@model EntityLayer.Concrete.Destination
+
+@{
+    ViewData["Title"] = "DestinationDetails";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+
+
+<section class="w3l-about-breadcrumb text-left">
+    <div class="breadcrumb-bg breadcrumb-bg-about py-sm-5 py-4">
+        <div class="container">
+            <h2 class="title">Tur Detayı</h2>
+            <ul class="breadcrumbs-custom-path mt-2">
+                <li><a href="/Default/Index/">Anasayfa</a></li>
+                <li class="active"><span class="fa fa-arrow-right mx-2" aria-hidden="true"></span> Tur Detayı </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<section class="blog-post-main w3l-homeblock1">
+
+    <div class="blog-content-inf pb-5">
+        <div class="container pb-lg-4">
+            <div class="single-post-image">
+                <div class="post-content">
+                    <img src="@Model.CoverImage" class="radius-image img-fluid mb-5" style="max-width: 100%; height: 100%; height:47.5rem; width:105rem;" alt="" />
+                </div>
+            </div>
+            <div class="single-post-content">
+                <h3 class="blog-desc-big m-0 mb-lg-4 mb-3">Bizimle Maceraya Var Mısın?</h3>
+                <p class="mb-4">
+                    @Model.Details1
+                </p>
+                <blockquote class="blockquote my-5">
+                    <div class="icon-quote"><span class="fa fa-quote-left" aria-hidden="true"></span></div>
+                    Seyahat etmek, sadece yeni yerler keşfetmek değil, aynı zamanda kendinizi yeniden keşfetmektir. Tatil rezervasyon sistemimizle, hayalinizdeki destinasyona ulaşmak artık çok daha kolay ve keyifli. Unutulmaz anılar biriktireceğiniz bir yolculuk sizi bekliyor.
+                    <footer class="blockquote-footer mt-3">
+                        Tatil Rehberi
+                    </footer>
+                </blockquote>
+                <div class="sing-post-thumb mb-5 row pt-3">
+                    <div class="col-sm-6">
+                        <a href="#url">
+                            <img src="@Model.Image" style="height:28.125rem; width:25rem; max-width: 100%;
+    height: 100%;" class="img-fluid radius-image" alt="">
+                        </a>
+                    </div>
+                    <div class="col-sm-6 mt-sm-0 mt-3">
+                        <a href="#url">
+                            <img src="@Model.Image2" class="img-fluid radius-image" style="height:28.125rem; width:25rem; max-width: 100%;
+    height: 100%;" alt="">
+                        </a>
+                    </div>
+                </div>
+                <h3 class="blog-desc-big m-0 mb-lg-4 mb-3">Geze geze bitmeyecek bir şehir!</h3>
+                <p class="mb-4">
+                    @Model.Details2
+                </p>
+                <div class="d-grid left-right mt-5 pb-md-5">
+                    <div class="buttons-singles tags">
+                        <h4>Etiketler :</h4>
+                        <a href="#blog-tag">Sehayat</a>
+                        <a href="#blog-tag">Kültür</a>
+                        <a href="#blog-tag">Otel</a>
+                        <a href="#blog-tag">Tur</a>
+                        <a href="#blog-tag">Dünya</a>
+                    </div>
+                    <div class="buttons-singles">
+                        <h4>Paylaş :</h4>
+                        <a href="#blog-share"><span class="fa fa-facebook" aria-hidden="true"></span></a>
+                        <a href="#blog-share"><span class="fa fa-instagram" aria-hidden="true"></span></a>
+                        <a href="#blog-share"><span class="fa fa-x-twitter" aria-hidden="true"></span></a>
+                    </div>
+                </div>
+                
+                @await Component.InvokeAsync("_CommentListPartial", new { id = ViewBag.i })
+
+                @await Html.PartialAsync("~/Views/Comment/AddComment.cshtml", new {id = ViewBag.destID})
+                
+
+            </div>
+        </div>
+       
+    </div>
+</section>

@@ -1,0 +1,54 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<div class="card">
+    <h5 class="card-header">KULLANICI LİSTESİ</h5>
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover text-center">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>AD SOYAD</th>
+                    <th>KULLANICI ADI</th>
+                    <th>E-POSTA</th>
+                    <th>İŞLEM SEÇİNİZ</th>
+                </tr>
+            </thead>
+
+            <tbody class="table-border-bottom-0 text-center">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        @{
+                            count = count + 1;
+                        }
+                        <td>@count</td>
+                        <td><i class="text-danger me-3"></i> <strong>@item.Name @item.Surname</strong></td>
+                        <td>@item.UserName</td>
+                        <td>@item.Email</td>
+
+                        <td>
+                            <div class="dropdown">
+                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                                    <i class="bx bx-plus"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="/Admin/User/ReservationUser/@item.Id"><i class="bx bx-book-open me-1"></i> Tur Geçmişi</a>
+                                    <a class="dropdown-item" href="/Admin/User/DeleteUser/@item.Id"><i class="bx bx-book-open me-1"></i> Sil</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<br />
+<a href="/Login/SingUp/" class="btn btn-outline-primary">YENİ KULLANICI OLUŞTUR</a>
+

@@ -1,0 +1,67 @@
+﻿@using EntityLayer.Concrete
+@model List<Destination>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">TUR ROTALARIMIZ</h4>
+                <a class="heading-elements-toggle"><i class="la la-ellipsis-v font-medium-3"></i></a>
+                <div class="heading-elements">
+                    <ul class="list-inline mb-0">
+                        <li><a data-action="collapse"><i class="ft-minus"></i></a></li>
+                        <li><a data-action="reload"><i class="ft-rotate-cw"></i></a></li>
+                        <li><a data-action="expand"><i class="ft-maximize"></i></a></li>
+                        <li><a data-action="close"><i class="ft-x"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-content collapse show">
+                <div class="card-body">
+                    <p class="card-text">Alanında uzman rehberlerimiz eşliğinde Balkanlar'dan Orta Asya'ya, Doğu Avrupa'dan Anadolu'nun dört bir yanına en uygun fiyatlarla sunduğumuz tur listemize ve tur detaylarına aşağıdaki tablodan erişebilirsiniz.</p>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>ROTA GÖRSELİ</th>
+                                    <th>LOKASYON</th>
+                                    <th>KİŞİ SAYISI</th>
+                                    <th>FİYAT</th>
+                                    <th>DETAYLAR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <th scope="row">@item.DestinationID </th>
+                                        <td><img src="@item.Image" class="avatar avatar-sm rounded-circle me-2" alt="spotify"></td>
+                                        <td>@item.City <p class="text-xs text-secondary mb-0">@item.DayNight</p></td>
+                                        <td>@item.Capacity</td>
+                                        <td>@item.Price ₺</td>
+                                        <td>
+                                            <span class="text-secondary text-xs font-weight-bold">
+                                                <a href="/Destination/DestinationDetails/@item.DestinationID" class="text-primary font-weight-bold text-xs" target="_blank" data-toggle="tooltip" data-original-title="Traversal">
+                                                    Detaya Git
+                                                </a>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,24 @@
+﻿@model CreateRoleViewModel
+
+@{
+    ViewData["Title"] = "CreateRole";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card mb-4">
+    <h5 class="card-header">YENİ ROL OLUŞTURMA SAYFASI</h5>
+    <form method="post">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Rol Adı :</label>
+                <input class="form-control"
+                       type="text"
+                       asp-for="RoleName"
+                       placeholder="Eklemek istediğiniz rolün adı nedir?" />
+            </div>
+            <br />
+            <button class="btn btn-outline-info col-5">ROLÜ OLUŞTUR</button>
+        </div>
+    </form>
+</div>
+

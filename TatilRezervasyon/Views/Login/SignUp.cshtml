@@ -1,0 +1,100 @@
+﻿@model TatilRezervasyon.Models.UserRegisterViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Tatil Rehberi | Kayıt Ol</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="UTF-8" />
+	<meta name="keywords" />
+	<script>
+		addEventListener("load", function () {
+			setTimeout(hideURLbar, 0);
+		}, false);
+
+		function hideURLbar() {
+			window.scrollTo(0, 1);
+		}
+	</script>
+	<!--CSS -->
+	<link href="~/Register/css/register.css" rel="stylesheet" />
+</head>
+
+<body>
+	<!-- Register-section -->
+	<section class="register">
+		<div class="register-hny">
+			<div class="form-content">
+				<div class="form-right">
+					<div class="overlay">
+					</div>
+				</div>
+
+				<div class="form-left mx-auto">
+					<div class="middle">
+						<h4>Hesabınızı Oluşturun</h4>
+					</div>
+
+					<form method="post" class="signin-form">
+						<div class="form-input">
+							<label>Adınız</label>
+							<input type="text" asp-for="Name" />
+							<span asp-validation-for="Name" class="text-danger"></span>
+						</div>
+						<div class="form-input">
+							<label>Soyadınız</label>
+							<input type="text" asp-for="SurName" />
+							<span asp-validation-for="SurName" class="text-danger"></span>
+						</div>
+						<div class="form-input">
+							<label>Kullanıcı Adınız</label>
+							<input type="text" asp-for="UserName" />
+							<span asp-validation-for="UserName" class="text-danger"></span>
+						</div>
+						<div class="form-input">
+							<label>Mail Adresiniz</label>
+							<input type="email" asp-for="Mail" />
+							<span asp-validation-for="Mail" class="text-danger"></span>
+						</div>
+						<div class="form-input">
+							<label>Şifreniz</label>
+							<input type="password" asp-for="Password" />
+							<span asp-validation-for="Password" class="text-danger"></span>
+						</div>
+						<div class="form-input">
+							<label>Şifre Tekrar</label>
+							<input type="password" asp-for="ConfirmPassword" />
+							<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+						</div>
+
+						<div class="text-danger" asp-validation-summary="ModelOnly">
+
+						</div>
+
+						<label class="container">
+							Şartları Okudum <a href="#">Kabul Ediyorum</a>
+							<input type="checkbox">
+							<span class="checkmark"></span>
+						</label>
+						<button class="btn">Kayıt Ol</button>
+					</form>
+
+					<div class="copy-right text-center">
+						<p>
+							&copy; @DateTime.Now.Year Tatil Rehberi. Tüm hakları saklıdır.
+						</p>
+						<p>
+							Design by Mustafa Samet Çalışır
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>
